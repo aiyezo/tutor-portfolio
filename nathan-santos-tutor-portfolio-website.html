@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nathan Santos — STEM Tutor for High School Students</title>
+<meta name="description" content="Nathan Santos is a Chemistry–Materials Science and Engineering student at Ateneo de Manila University offering one-on-one STEM tutoring for high school students in Quezon City." />
+<style>
+  :root {
+    --bg: #f7f9fb;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --ink-soft: #475569;
+    --line: #e2e8f0;
+    --brand: #0f766e;
+    --brand-dark: #115e59;
+    --brand-soft: #ccfbf1;
+    --accent: #f59e0b;
+    --radius: 16px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  header[id], section[id] { scroll-margin-top: 76px; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 72px 0; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 800; font-size: 1.05rem; color: var(--brand-dark); text-decoration: none; letter-spacing: -0.01em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a:not(.btn) { text-decoration: none; color: var(--ink-soft); font-size: .92rem; font-weight: 500; }
+  .nav-links a:not(.btn):hover { color: var(--brand-dark); }
+  .btn {
+    display: inline-block; padding: 10px 20px; border-radius: 999px;
+    font-weight: 600; font-size: .92rem; text-decoration: none; transition: all .2s;
+  }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-dark); transform: translateY(-1px); }
+  .btn-ghost { border: 1.5px solid var(--line); color: var(--ink); background: var(--surface); }
+  .btn-ghost:hover { border-color: var(--brand); color: var(--brand-dark); }
+  #menuBtn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--ink); }
+
+  /* Hero */
+  .hero { padding: 88px 0 72px; background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%); }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .eyebrow {
+    display: inline-block; background: var(--brand-soft); color: var(--brand-dark);
+    font-size: .8rem; font-weight: 700; padding: 6px 14px; border-radius: 999px;
+    letter-spacing: .04em; text-transform: uppercase; margin-bottom: 16px;
+  }
+  h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+  h1 em { font-style: normal; color: var(--brand); }
+  .lede { font-size: 1.1rem; color: var(--ink-soft); margin-bottom: 28px; max-width: 34rem; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: .8rem; font-weight: 600; color: var(--brand-dark);
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 999px;
+  }
+
+  /* Hero card */
+  .hero-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; box-shadow: 0 20px 40px -24px rgba(15,23,42,.18);
+  }
+  .hero-card .molecule { text-align: center; margin-bottom: 14px; }
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; }
+  .stat b { display: block; font-size: 1.5rem; color: var(--brand-dark); letter-spacing: -0.02em; }
+  .stat span { font-size: .75rem; color: var(--ink-soft); }
+  .hero-card hr { border: none; border-top: 1px solid var(--line); margin: 18px 0; }
+  .hero-card p { font-size: .9rem; color: var(--ink-soft); }
+
+  /* Section headers */
+  .kicker { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); margin-bottom: 8px; }
+  h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); letter-spacing: -0.02em; margin-bottom: 12px; }
+  .sub { color: var(--ink-soft); max-width: 40rem; margin-bottom: 36px; }
+
+  /* Cards */
+  .grid { display: grid; gap: 20px; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; transition: all .2s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -20px rgba(15,23,42,.2); border-color: #b8e5e0; }
+  .card .icon {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--brand-soft);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+  }
+  .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .card p { font-size: .92rem; color: var(--ink-soft); }
+
+  /* Approach */
+  .approach { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
+  .step { position: relative; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    display: inline-flex; width: 32px; height: 32px; border-radius: 999px;
+    background: var(--brand); color: #fff; font-weight: 700; font-size: .9rem;
+    align-items: center; justify-content: center; margin-bottom: 12px;
+  }
+  .step h3 { font-size: 1rem; margin-bottom: 6px; }
+  .step p { font-size: .9rem; color: var(--ink-soft); }
+
+  /* Highlight strip */
+  .strip { background: var(--brand-dark); color: #fff; border-radius: var(--radius); padding: 40px; }
+  .strip h2 { color: #fff; }
+  .strip p { color: #d3f1ee; }
+  .strip .grid-3 { margin-top: 28px; }
+  .strip .fact b { display: block; font-size: 1.6rem; letter-spacing: -0.02em; }
+  .strip .fact span { font-size: .85rem; color: #9fd8d2; }
+
+  /* Quote */
+  .quote {
+    background: var(--surface); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 28px 32px; font-size: 1.05rem; color: var(--ink); max-width: 46rem;
+  }
+  .quote footer { margin-top: 12px; font-size: .85rem; color: var(--ink-soft); font-weight: 600; }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .contact-list { list-style: none; display: grid; gap: 16px; }
+  .contact-list li { display: flex; gap: 12px; align-items: flex-start; font-size: .95rem; }
+  .contact-list b { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+  .contact-list a { color: var(--brand-dark); font-weight: 600; text-decoration: none; }
+  .contact-list a:hover { text-decoration: underline; }
+  .contact-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .contact-card label { display: block; font-size: .85rem; font-weight: 600; margin: 14px 0 6px; }
+  .contact-card input, .contact-card textarea {
+    width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px;
+    font: inherit; font-size: .92rem; background: var(--bg);
+  }
+  .contact-card input:focus, .contact-card textarea:focus { outline: 2px solid var(--brand); border-color: transparent; }
+  .contact-card .btn { width: 100%; text-align: center; margin-top: 18px; border: none; cursor: pointer; }
+
+  footer.site { border-top: 1px solid var(--line); padding: 28px 0; color: var(--ink-soft); font-size: .85rem; }
+  footer.site .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .contact-grid { grid-template-columns: 1fr; }
+    .grid-3, .steps { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .nav-links {
+      display: none; position: absolute; top: 64px; left: 0; right: 0;
+      background: #fff; border-bottom: 1px solid var(--line);
+      flex-direction: column; padding: 16px 24px; gap: 14px; align-items: flex-start;
+    }
+    .nav-links.open { display: flex; }
+    #menuBtn { display: block; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">Nathan Santos<span>.</span></a>
+    <button id="menuBtn" aria-label="Toggle menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#approach">Approach</a>
+      <a href="#credentials">Credentials</a>
+      <a class="btn btn-primary" href="#contact">Book a Session</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">STEM Tutor · Quezon City</span>
+      <h1>Patient, step-by-step STEM tutoring that turns <em>"I don't get it"</em> into real understanding.</h1>
+      <p class="lede">
+        I'm Nathan Santos, a Chemistry–Materials Science and Engineering student at Ateneo de Manila University
+        with 3+ years of experience tutoring high school students in science and math.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Book a Free Consultation</a>
+        <a class="btn btn-ghost" href="#subjects">See What I Teach</a>
+      </div>
+      <div class="badges">
+        <span class="badge">🎓 Ateneo de Manila University</span>
+        <span class="badge">🏅 Consistent First Honors</span>
+        <span class="badge">🧪 DOST Scholar</span>
+        <span class="badge">✅ Passed the "Big 4" Exams</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="molecule">
+        <svg width="120" height="72" viewBox="0 0 120 72" fill="none" aria-hidden="true">
+          <line x1="30" y1="20" x2="60" y2="36" stroke="#0f766e" stroke-width="2.5"/>
+          <line x1="60" y1="36" x2="90" y2="20" stroke="#0f766e" stroke-width="2.5"/>
+          <line x1="60" y1="36" x2="60" y2="62" stroke="#0f766e" stroke-width="2.5"/>
+          <circle cx="30" cy="20" r="9" fill="#0f766e"/>
+          <circle cx="90" cy="20" r="9" fill="#f59e0b"/>
+          <circle cx="60" cy="36" r="11" fill="#115e59"/>
+          <circle cx="60" cy="62" r="9" fill="#0f766e"/>
+        </svg>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>3+</b><span>Years Tutoring</span></div>
+        <div class="stat"><b>60+</b><span>Students Taught</span></div>
+        <div class="stat"><b>12+</b><span>Learning Projects</span></div>
+      </div>
+      <hr/>
+      <p>One-on-one, in person around Quezon City. Every lesson plan is built around the student's pace, goals, and learning style — never a one-size-fits-all worksheet.</p>
+    </aside>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">About Me</p>
+      <h2>A tutor who's been on both sides of the desk</h2>
+      <p class="sub">
+        I graduated from a Special Science High School with Highest Honors, passed the entrance exams of
+        UP, Ateneo, La Salle, and UST, and am now pursuing a Chemistry–Materials Science and Engineering degree
+        at Ateneo de Manila University on a DOST Scholarship. I've been tutoring since 2022 — first classmates as a
+        volunteer peer tutor, then high school students as a private tutor.
+      </p>
+    </div>
+    <div class="quote reveal">
+      The moment a student stops saying "I don't get it" and starts explaining the solution back to me —
+      that's the moment I work for.
+      <footer>— Nathan Santos</footer>
+    </div>
+  </div>
+</section>
+
+<section id="subjects" class="approach">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Subjects</p>
+      <h2>What I teach</h2>
+      <p class="sub">One-on-one tutoring for high school students, in person around Quezon City. I also tutor other subjects on request.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
+        </div>
+        <h3>Chemistry</h3>
+        <p>General and Organic Chemistry, from balancing equations to stoichiometry and reactions — explained with real-world examples, not just formulas.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round"><path d="M4 20 20 4M4 4h6M4 4v6M20 20h-6M20 20v-6"/></svg>
+        </div>
+        <h3>Mathematics</h3>
+        <p>Algebra, Geometry, Pre-Calculus and Calculus. I focus on the "why" behind each step so methods stick long after the exam.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(120 12 12)"/></svg>
+        </div>
+        <h3>Physics &amp; General Science</h3>
+        <p>Analytical Physics and other science subjects, with problem-solving drills and intuitive explanations of concepts.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </div>
+        <h3>Exam &amp; Entrance Prep</h3>
+        <p>Strategic review for quarterly exams and college entrance tests — study plans, timed practice, and test-taking technique.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round"><path d="M2 6s1.5-2 5-2 5 2 5 2v14s-1.5-1-5-1-5 1-5 1ZM12 6s1.5-2 5-2 5 2 5 2v14s-1.5-1-5-1-5 1-5 1Z"/></svg>
+        </div>
+        <h3>All Other Subjects</h3>
+        <p>Homework help and study support across the high school curriculum, so no subject falls through the cracks.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 8.5a3 3 0 1 0 0-.01M21.5 20a5.5 5.5 0 0 0-4-4.9"/></svg>
+        </div>
+        <h3>Study Skills &amp; Mentoring</h3>
+        <p>Consistency, organization, and communication skills — the habits that carry students through school and beyond.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">My Approach</p>
+      <h2>Tutoring built around the student, not the textbook</h2>
+      <p class="sub">No recycled worksheets. Every student gets a program designed from scratch — here's how a typical engagement works.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <h3>Assess &amp; set goals</h3>
+        <p>We start with a free consultation: where the student is now, where they want to be, and how they learn best.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Custom lessons &amp; drills</h3>
+        <p>I design tailored lesson plans and 30+ practice problems per subject area, matched to the student's pace and school syllabus.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Projects that build curiosity</h3>
+        <p>We've co-written 12+ guided projects that invite exploration, sharpen academic writing and communication, and build soft skills like consistency and respectfulness.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="wrap">
+    <div class="strip reveal">
+      <p class="kicker" style="color:#9fd8d2">Credentials</p>
+      <h2>A track record you can check</h2>
+      <p>My own academic record shows I practice what I teach.</p>
+      <div class="grid grid-3">
+        <div class="fact"><b>Highest Honors</b><span>Special Science High School graduate</span></div>
+        <div class="fact"><b>4 for 4</b><span>Passed the "Big 4" university entrance exams (UP, Ateneo, La Salle, UST)</span></div>
+        <div class="fact"><b>DOST Scholar</b><span>Currently at Ateneo de Manila University, consistent semestral First Honors</span></div>
+        <div class="fact"><b>~60 kids</b><span>Volunteer chemistry instructor (KKM), Marikina</span></div>
+        <div class="fact"><b>Since 2022</b><span>Volunteer peer tutor for classmates</span></div>
+        <div class="fact"><b>Since 2024</b><span>Private one-on-one tutor for high school students</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="kicker">Contact</p>
+      <h2>Let's start with a free consultation</h2>
+      <p class="sub">Tell me about your child's subjects, goals, and schedule. I'll reply within a day.</p>
+      <ul class="contact-list">
+        <li>✉️<span><b>Email</b><a href="mailto:nathananthonyorejas@gmail.com">nathananthonyorejas@gmail.com</a></span></li>
+        <li>📱<span><b>Mobile / Viber</b><a href="tel:+639617223583">0961 722 3583</a></span></li>
+        <li>📍<span><b>Location</b>Quezon City, Philippines (in person; online by arrangement)</span></li>
+      </ul>
+    </div>
+    <form class="contact-card reveal" id="contactForm">
+      <h3>Send a message</h3>
+      <label for="fName">Your name</label>
+      <input id="fName" name="name" required placeholder="Parent or student name" />
+      <label for="fSubject">Subject(s) needed</label>
+      <input id="fSubject" name="subjects" required placeholder="e.g., General Chemistry, Algebra" />
+      <label for="fMsg">Message</label>
+      <textarea id="fMsg" name="message" rows="4" placeholder="A bit about the student, their goals, and preferred schedule"></textarea>
+      <button class="btn btn-primary" type="submit">Send via Email</button>
+    </form>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year"></span> Nathan Santos · STEM Tutor, Quezon City</span>
+    <span>nathananthonyorejas@gmail.com · 0961 722 3583</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const subject = encodeURIComponent('Tutoring inquiry — ' + f.subjects.value + ' (' + f.name.value + ')');
+    const body = encodeURIComponent('Name: ' + f.name.value + '\nSubjects: ' + f.subjects.value + '\n\n' + f.message.value);
+    window.location.href = 'mailto:nathananthonyorejas@gmail.com?subject=' + subject + '&body=' + body;
+  });
+</script>
+</body>
+</html>
